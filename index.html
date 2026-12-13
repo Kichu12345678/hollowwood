@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=bfd74229-0de4-434d-b68a-5fc5bd18269a
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151c17">
+  <title>Forest Escape · Kingdom of Amber</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game" aria-label="Forest Escape">
+    <div id="viewport"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="hurt" aria-hidden="true"></div>
+    <div id="hud" hidden>
+      <section class="vitals" aria-label="Player status">
+        <div class="label">THE WAYFARER <span id="hp">100</span></div>
+        <div id="health" class="health" role="progressbar" aria-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
+        <div class="provisions"><span id="kills">0</span>/<span id="total">5</span> Wardens <b>·</b> <span id="shards">0</span>/<span id="shard-total">0</span> Amber</div>
+      </section>
+      <div class="compass" aria-label="Compass"><i></i><span id="bearing">N</span><i></i></div>
+      <button type="button" id="pause" class="square" aria-label="Pause game">Ⅱ</button>
+      <section class="journal"><span class="label">CURRENT OBJECTIVE</span><p id="objective">Talk to the royal messenger.</p></section>
+      <div id="enemy-ui" aria-hidden="true"></div>
+      <div id="prompt" class="prompt" hidden><kbd>E</kbd> <span></span></div>
+      <div id="notice" role="status"></div>
+      <div class="desktop-controls" aria-label="Controls"><span><kbd>W A S D</kbd> Move</span><span><kbd>Mouse</kbd> Look</span><span><kbd>Shift</kbd> Run</span><span><kbd>Click / Space</kbd> Strike</span><span><kbd>E</kbd> Interact</span><span><kbd>Q</kbd> Magic</span></div>
+      <div id="touch-controls">
+        <div id="stick" aria-label="Movement joystick"><i></i></div>
+        <div class="touch-actions"><button type="button" id="touch-ride">Ride</button><button type="button" id="touch-run" aria-pressed="false">Run</button><button type="button" id="touch-attack">Strike</button></div>
+      </div>
+    </div>
+    <div id="menu" data-screen="title">
+      <section class="folio" aria-labelledby="title">
+        <svg class="crest" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="27"/><path d="m32 10 13 17h-7l9 12H35v12h-6V39H17l9-12h-7L32 10ZM9 32H3m58 0h-6M32 55v6"/></svg>
+        <div id="eyebrow" class="label">THE HOLLOWWOOD <b> / </b> FIELD JOURNAL</div>
+        <h1 id="title">Forest<br><em>Escape</em></h1>
+        <div class="divider" aria-hidden="true"><i></i><b>◇</b><i></i></div>
+        <p id="description">The old road vanishes into the woods. Ride between ruined keeps, defeat the wardens, and find the gate home.</p>
+        <div class="menu-actions"><button type="button" id="play" class="primary">Enter the woods <span aria-hidden="true">↗</span></button><button type="button" id="restart" class="secondary" hidden>Start over</button><button type="button" id="controls-open" class="secondary">Controls</button><button id="credits-open" class="secondary" type="button">Credits</button></div>
+        <div class="folio-foot label"><span>XI</span> SKIES OF AMBER</div>
+      </section>
+<section id="controls-panel" class="controls-panel" hidden aria-labelledby="controls-title"><div class="label">WAYFARER HANDBOOK</div><h2 id="controls-title">Controls</h2><div class="key-grid"><div><kbd>V</kbd><span>Call dragon / land; E to mount</span></div><div><kbd>T</kbd><span>Horse rear and neigh</span></div><div><kbd>Space</kbd><span>Horse jump</span></div><div><kbd>Space / C</kbd><span>Ascend / descend in flight</span></div><div><kbd>W A S D</kbd><span>Move</span></div><div><kbd>Mouse</kbd><span>Look around</span></div><div><kbd>Shift</kbd><span>Run</span></div><div><kbd>Click / Space</kbd><span>Fantasy attack</span></div><div><kbd>E</kbd><span>Interact / ride / loot</span></div><div><kbd>Q</kbd><span>Amber magic</span></div><div><kbd>I</kbd><span>Inventory</span></div><div><kbd>H</kbd><span>Healing potion</span></div><div><kbd>B</kbd><span>Upgrade at merchant</span></div><div><kbd>F</kbd><span>Fish near pond</span></div><div><kbd>R</kbd><span>Rest at campfire</span></div><div><kbd>K</kbd><span>Save progress</span></div><div><kbd>L</kbd><span>Load progress</span></div><div><kbd>G</kbd><span>Graphics quality</span></div><div><kbd>Esc / P</kbd><span>Pause</span></div></div><p class="touch-help">Touch: use the joystick, drag to look, and tap the on-screen action buttons.</p><button id="controls-back" class="primary" type="button">Back to menu</button></section>
+<section id="credits-panel" class="controls-panel" hidden><div class="label">THE HOLLOWWOOD · X</div><h2>Credits</h2><p>Game by Neil, with help from ChatGPT.</p><button id="credits-back" class="primary" type="button">Back to menu</button></section>
+    </div>
+    <div id="cursor" aria-hidden="true"></div>
+  </main>
+  <div id="loading-screen" role="status"><div class="loading-mark">◇</div><div class="label">THE HOLLOWWOOD</div><h2>Kingdom of Amber</h2><div class="loading-track"><i></i></div><p id="loading-message">Preparing the forest…</p></div>
+  <script type="module" src="game.js" id="game-module"></script>
+  <script>document.getElementById('game-module').addEventListener('error',()=>{document.getElementById('loading-message').textContent='Unable to load game. Check your internet connection and reload.';document.querySelector('.loading-track').hidden=true;});</script>
+</body>
+</html>
